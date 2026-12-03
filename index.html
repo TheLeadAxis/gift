@@ -116,7 +116,6 @@ ol li:before{content:counter(n) ".";color:#8a7f78;min-width:20px}
 <div class="la-form-card" id="laFormCard">
 <form id="laLeadForm" action="#" method="GET" onsubmit="return false">
 <input type="hidden" name="fvv" value="1">
-<input type="hidden" name="fbzx" value="3048522854523177027">
 <input type="hidden" name="pageHistory" value="0">
 <label for="laName">Full name <span class="req">*</span></label>
 <input id="laName" name="entry.1372132735" type="text" autocomplete="name" required>
@@ -137,12 +136,19 @@ ol li:before{content:counter(n) ".";color:#8a7f78;min-width:20px}
 
 (function(){
 var f=document.getElementById('laLeadForm');
+var POST_URL='https://docs.google.com/forms/d/1Oncxt221JhWLOSp1t03k8sjiRZF-9Nges6B9Du2vB_4/formResponse';
 f.addEventListener('submit',function(e){
 e.preventDefault();
 if(!f.checkValidity()){f.reportValidity();return;}
 document.getElementById('laSubmit').disabled=true;
 document.getElementById('laSending').style.display='block';
-setTimeout(function(){window.location.href='dl/';},900);
+var data=new FormData(f);
+try{data.delete('fbzx');}catch(_){}
+var go=function(){window.location.href='dl/';};
+try{
+fetch(POST_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)}).then(function(){setTimeout(go,500);}).catch(function(){setTimeout(go,900);});
+setTimeout(go,4000);
+}catch(_){setTimeout(go,900);}
 return false;
 });
 })();
